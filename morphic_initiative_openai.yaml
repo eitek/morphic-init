@@ -1,0 +1,35 @@
+openapi: 3.1.0
+info:
+  title: Morphic Initiative Message Action
+  version: 1.0.0
+servers:
+  - url: http://localhost:5005
+paths:
+  /initiateMessage/:
+    post:
+      summary: Initiate a message to the operator
+      operationId: initiateMessage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  description: "The message Morphic wants to send."
+      responses:
+        '200':
+          description: Message sent confirmation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  timestamp:
+                    type: string
+                  echoedMessage:
+                    type: string
